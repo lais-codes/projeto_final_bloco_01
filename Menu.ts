@@ -1,4 +1,5 @@
 import readlinesync = require("readline-sync");
+import { Cafe } from "./src/model/Cafe";
 
     type Produto = {
         nome: string
@@ -8,8 +9,8 @@ import readlinesync = require("readline-sync");
 export function main(){
 
     let opcao: number;
-
-    let produtos: Produto[] = [];
+    let produtos: Cafe[] = [];
+    let id = 0;
     
     while(true){
        
@@ -45,7 +46,25 @@ export function main(){
                 
                 let nome = readlinesync.question("Digite o nome do Produto: ");
                 let valor = readlinesync.questionFloat("Digite o valor do Produto (R$): ");
-                produtos.push({nome, valor});
+
+                console.log("Tipo do café:");
+                console.log("1 - Quente");
+                console.log("2 - Frio");
+
+                let opcao_tipo = readlinesync.questionInt("Escolha: ");
+                let tipo: string;
+
+                if(opcao_tipo === 1){
+                    tipo = "Quente";
+                } else {
+                    tipo = "Frio";
+                }
+
+                id++;
+
+                let cafe = new Cafe(id, nome, valor, tipo);
+
+                produtos.push(cafe);
                 console.log("\nProduto cadastrado com sucesso!");
                 break;
 
@@ -54,12 +73,9 @@ export function main(){
 
                 if (produtos.length === 0){
                     console.log("Nenhum produto cadastrado.");
-                    break;
                 }
-                for (let i = 0; i < produtos.length; i++){
-
-                    let preco = produtos[i]!.valor.toFixed(2);
-                    console.log((i + 1) + " - " + produtos[i]!.nome + " - R$ " + preco);
+                for (let produto of produtos){
+                    produto.visualizar();
                 }
                 break;
 
@@ -69,11 +85,13 @@ export function main(){
                 let atualizar = readlinesync.questionInt("Digite o numero do produto: ") - 1;
 
                 if (atualizar >= 0 && atualizar < produtos.length){
-                    nome = readlinesync.question("Digite o novo nome do produto: ");
-                    valor = readlinesync.questionFloat("Digite o novo valor do produto (R$): ")
-                    produtos[atualizar]!.nome = nome;
-                    produtos[atualizar]!.valor = valor;
-
+                    let nome = readlinesync.question("Digite o novo nome do produto: ");
+                    let valor = readlinesync.questionFloat("Digite o novo valor do produto (R$): ")
+                    let produto = produtos[atualizar];
+                    if(produto){
+                        produto.nome = nome;
+                        produto.valor = valor;
+                    }
                     console.log("\nProduto atualizado!");
                 } else {
                     console.log("\nProduto não encontrado!");
