@@ -31,7 +31,9 @@ export abstract class Produto {
     }
 
     public visualizar(): void {
-        console.log("\nProduto:");
+        console.log("\n\n*****************************************************");
+        console.log("Produto:");
+        console.log("\n*****************************************************");
         console.log("ID:", this._id);
         console.log("Nome:", this._nome);
         console.log("Valor: R$", this._valor.toFixed(2));
